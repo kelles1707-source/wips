@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WIPS - Work in Progress, Stitch at a Time</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>WIPS - Work in Progress, One Stitch at a Time!</h1>
+    <ul id="report"></ul>
+    <p id="summary"></p>
+
+    <h2>A Crochet and Knit Project Tracker</h2>
+    <form id="add-form">
+      <p>
+        <label for="project">Project Name</label>
+        <input type="text" id="project">      </p>
+    <p>
+      <label for="method">Method</label>
+      <select id="method">
+      <option value="">Select Method</option>
+      <option
+          value="crocheted">Crochet</option>
+        <option value="knitted">Knit</option>
+  </select>
+  </p>  
+  <p>
+   <label for="checkpoints">Completed Checkpoints</label> <input type="number" id="checkpoints" min="0" max="5">
+  </p>
+    <button type="submit">Add</button>
+    </form>
+    <script src="./script.js"></script>
+    
+  </body>
+</html>
