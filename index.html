@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WIPS - Work in Progress, Stitch at a Time</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-    <h1>WIPS - Work in Progress, One Stitch at a Time!</h1>
+  <head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="./style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WIPS</title>
+  </head>
+  <body>
+      <h1>WIPS - Work in Progress, One Stitch at a Time!</h1>
     <ul id="report"></ul>
     <p id="summary"></p>
 
@@ -24,13 +24,18 @@
           value="crocheted">Crochet</option>
         <option value="knitted">Knit</option>
   </select>
-  </p>  
+  </p> 
   <p>
+    <label for="cast-on">Cast-On</label>
+    <input type="checkbox" id="cast-on">
+      </p>
+      <p>
    <label for="checkpoints">Completed Checkpoints</label> <input type="number" id="checkpoints" min="0" max="5">
   </p>
     <button type="submit">Add</button>
-    </form>
+    </form> 
     <script src="./script.js"></script>
-    
+   
   </body>
-</html>
+  </html>
+      
