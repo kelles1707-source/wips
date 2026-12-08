@@ -1,4 +1,3 @@
-
 // WIPS stands for Work in Progress, One Stitch at a Time.
 // WIPS helps fiber artists track their crochet and knit projects.
 // Project information includes project name, skill type, and skill level.
