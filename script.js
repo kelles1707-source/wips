@@ -9,6 +9,10 @@
 // The results are displayed to the user.
 
 const wips = [];
+const savedWips = localStorage.getItem("wips");
+if (savedWips) {
+  wips.push(...JSON.parse(savedWips));
+}
 const projectInput = document.querySelector("#project");
 
 const skillType = document.querySelector("#skill-type");
@@ -50,7 +54,8 @@ const note = notes.value.trim();
   currentwork,
   note
 };
+  wips.push(projectData); 
+     localStorage.setItem("wips", JSON.stringify(wips));
  }
    
 });
-
