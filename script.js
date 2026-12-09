@@ -8,3 +8,49 @@
 // and percentage of progress.
 // The results are displayed to the user.
 
+const wips = [];
+const projectInput = document.querySelector("#project");
+
+const skillType = document.querySelector("#skill-type");
+
+const skillLevel= document.querySelector("#skill-level");
+
+const workUnits=document.querySelector("#work-units");
+
+const castOn=document.querySelector("#cast-on");
+
+const totalworkUnits=document.querySelector("#total-work-units");
+
+const currentworkUnit=document.querySelector("#current-work-unit");
+
+const notes=document.querySelector("#notes");
+
+const addForm = document.querySelector("#add-form");
+ 
+ addForm.addEventListener("submit", function (event) { 
+ event.preventDefault();
+const project =  projectInput.value.trim();
+   if (project === "") {alert("Enter Project Name"); return;
+} 
+   else {
+const skill = skillType.value.trim();
+const level = skillLevel.value.trim();
+const workunits = workUnits.value.trim();
+const caston = castOn.checked;
+const totalworkunits = Number(totalworkUnits.value);
+const currentwork = Number(currentworkUnit.value);
+const note = notes.value.trim();
+     const projectData = {
+  project,
+  skill,
+  level,
+  workunits,
+  caston,
+  totalworkunits,
+  currentwork,
+  note
+};
+ }
+   
+});
+
