@@ -8,54 +8,66 @@
 // and percentage of progress.
 // The results are displayed to the user.
 
+const projectInput = document.querySelector("#project");
+const reportList = document.querySelector("#report");
+const skillType = document.querySelector("#skill-type");
+const skillLevel = document.querySelector("#skill-level");
+const workUnits = document.querySelector("#work-units");
+const castOn = document.querySelector("#cast-on");
+const totalWorkUnitsInput = document.querySelector("#total-work-units");
+const currentWorkUnit = document.querySelector("#current-work-unit");
+const notes = document.querySelector("#notes");
+const addForm = document.querySelector("#add-form");
+const findProjectButton = document.querySelector("#find-project");
+
 const wips = [];
 const savedWips = localStorage.getItem("wips");
 if (savedWips) {
   wips.push(...JSON.parse(savedWips));
 }
-const projectInput = document.querySelector("#project");
 
-const skillType = document.querySelector("#skill-type");
+addForm.addEventListener("submit", function (event) {
+  event.preventDefault();
+  const project = projectInput.value.trim();
+  if (project === "") {
+    alert("Enter Project Name");
+    return;
+  } else {
+    const skill = skillType.value.trim();
+    const level = skillLevel.value.trim();
+    const workunits = workUnits.value.trim();
+    const caston = castOn.checked;
+    const totalWorkUnits = Number(totalWorkUnitsInput.value);
+    const currentWork = Number(currentWorkUnit.value);
+    const note = notes.value.trim();
+    const projectData = {
+      project,
+      skill,
+      level,
+      workunits,
+      caston,
+      totalWorkUnits,
+      currentWork,
+      note
+    };
+    wips.push(projectData);
+    localStorage.setItem("wips", JSON.stringify(wips));
+  }
+});
 
-const skillLevel= document.querySelector("#skill-level");
+findProjectButton.addEventListener("click", function (event) {
+  const projectName = projectInput.value.trim();
 
-const workUnits=document.querySelector("#work-units");
-
-const castOn=document.querySelector("#cast-on");
-
-const totalworkUnits=document.querySelector("#total-work-units");
-
-const currentworkUnit=document.querySelector("#current-work-unit");
-
-const notes=document.querySelector("#notes");
-
-const addForm = document.querySelector("#add-form");
- 
- addForm.addEventListener("submit", function (event) { 
- event.preventDefault();
-const project =  projectInput.value.trim();
-   if (project === "") {alert("Enter Project Name"); return;
-} 
-   else {
-const skill = skillType.value.trim();
-const level = skillLevel.value.trim();
-const workunits = workUnits.value.trim();
-const caston = castOn.checked;
-const totalworkunits = Number(totalworkUnits.value);
-const currentwork = Number(currentworkUnit.value);
-const note = notes.value.trim();
-     const projectData = {
-  project,
-  skill,
-  level,
-  workunits,
-  caston,
-  totalworkunits,
-  currentwork,
-  note
-};
-  wips.push(projectData); 
-     localStorage.setItem("wips", JSON.stringify(wips));
- }
-   
+  if (projectName === "") {
+    alert("enter Project Name");
+    return;
+  } else {
+    for (const savedProject of wips) {
+      if (savedProject.project === projectName) {
+        alert("Project name exists");
+        return;
+      }
+    }
+    alert("Project not found");
+  }
 });
