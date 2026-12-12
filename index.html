@@ -14,6 +14,7 @@
       <p>
         <label for="project">Project Name</label>
         <input type="text" id="project" required />
+        <button type="button" id="find-project">FIND</button>
       </p>
       <p>
         <label for="skill-type">Skill Type</label>
@@ -66,6 +67,14 @@
 
       <button type="submit">Submit</button>
     </form>
+
+    <section id="project-information" hidden>
+      <h3>Project Information</h3>
+      <div id="project-details"></div>
+      <button type="button" id="edit-project">EDIT</button>
+      <button type="button" id="delete-project">DELETE</button>
+    </section>
+
     <script src="./script.js"></script>
   </body>
 </html>
