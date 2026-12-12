@@ -55,6 +55,7 @@ addForm.addEventListener("submit", function (event) {
       currentWork,
       note
     };
+
     if (projectToEdit) {
       projectToEdit.project = project;
       projectToEdit.skill = skill;
@@ -76,7 +77,7 @@ findProjectButton.addEventListener("click", function (event) {
   const projectName = projectInput.value.trim();
 
   if (projectName === "") {
-    alert("enter Project Name");
+    alert("Enter Project Name");
     return;
   } else {
     for (const savedProject of wips) {
@@ -95,7 +96,7 @@ editProjectButton.addEventListener("click", function (event) {
   const projectName = projectInput.value.trim();
 
   if (projectName === "") {
-    alert("enter Project Name");
+    alert("Enter Project Name");
     return;
   } else {
     for (const savedProject of wips) {
@@ -134,11 +135,10 @@ deleteProjectButton.addEventListener("click", function (event) {
         }
         localStorage.setItem("wips", JSON.stringify(wips));
         projectInformation.hidden = true;
-        alert("Project deleted!");
+        alert("Project Deleted!");
       }
       return;
     }
   }
   alert("Project not found");
 });
-
