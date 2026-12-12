@@ -19,12 +19,17 @@ const currentWorkUnit = document.querySelector("#current-work-unit");
 const notes = document.querySelector("#notes");
 const addForm = document.querySelector("#add-form");
 const findProjectButton = document.querySelector("#find-project");
+const projectInformation = document.querySelector("#project-information");
+const projectDetails = document.querySelector("#project-details");
+const editProjectButton = document.querySelector("#edit-project");
+const deleteProjectButton = document.querySelector("#delete-project");
 
 const wips = [];
 const savedWips = localStorage.getItem("wips");
 if (savedWips) {
   wips.push(...JSON.parse(savedWips));
 }
+let projectToEdit = null;
 
 addForm.addEventListener("submit", function (event) {
   event.preventDefault();
@@ -50,7 +55,19 @@ addForm.addEventListener("submit", function (event) {
       currentWork,
       note
     };
-    wips.push(projectData);
+    if (projectToEdit) {
+      projectToEdit.project = project;
+      projectToEdit.skill = skill;
+      projectToEdit.level = level;
+      projectToEdit.workunits = workunits;
+      projectToEdit.caston = caston;
+      projectToEdit.totalWorkUnits = totalWorkUnits;
+      projectToEdit.currentWork = currentWork;
+      projectToEdit.note = note;
+      projectToEdit = null;
+    } else {
+      wips.push(projectData);
+    }
     localStorage.setItem("wips", JSON.stringify(wips));
   }
 });
@@ -64,6 +81,8 @@ findProjectButton.addEventListener("click", function (event) {
   } else {
     for (const savedProject of wips) {
       if (savedProject.project === projectName) {
+        projectDetails.textContent = savedProject.project;
+        projectInformation.hidden = false;
         alert("Project name exists");
         return;
       }
@@ -71,3 +90,55 @@ findProjectButton.addEventListener("click", function (event) {
     alert("Project not found");
   }
 });
+
+editProjectButton.addEventListener("click", function (event) {
+  const projectName = projectInput.value.trim();
+
+  if (projectName === "") {
+    alert("enter Project Name");
+    return;
+  } else {
+    for (const savedProject of wips) {
+      if (savedProject.project === projectName) {
+        projectToEdit = savedProject;
+        projectInput.value = savedProject.project;
+        skillType.value = savedProject.skill;
+        skillLevel.value = savedProject.level;
+        workUnits.value = savedProject.workunits;
+        castOn.checked = savedProject.caston;
+        totalWorkUnitsInput.value = savedProject.totalWorkUnits;
+        currentWorkUnit.value = savedProject.currentWork;
+        notes.value = savedProject.note;
+
+        alert("Project loaded for editing");
+        return;
+      }
+    }
+    alert("Project not found");
+  }
+});
+
+deleteProjectButton.addEventListener("click", function (event) {
+  const projectName = projectInput.value.trim();
+  if (projectName === "") {
+    alert("Enter Project Name");
+    return;
+  }
+  for (const savedProject of wips) {
+    if (savedProject.project === projectName) {
+      if (confirm("Are you sure you want to delete this project?")) {
+        for (const projectToDelete of [...wips]) {
+          if (projectToDelete.project === projectName) {
+            wips.splice(wips.indexOf(projectToDelete), 1);
+          }
+        }
+        localStorage.setItem("wips", JSON.stringify(wips));
+        projectInformation.hidden = true;
+        alert("Project deleted!");
+      }
+      return;
+    }
+  }
+  alert("Project not found");
+});
+
