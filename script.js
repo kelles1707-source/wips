@@ -23,6 +23,7 @@ const projectInformation = document.querySelector("#project-information");
 const projectDetails = document.querySelector("#project-details");
 const editProjectButton = document.querySelector("#edit-project");
 const deleteProjectButton = document.querySelector("#delete-project");
+const clearFormButton = document.querySelector("#clear-form");
 
 const wips = [];
 const savedWips = localStorage.getItem("wips");
@@ -134,11 +135,29 @@ deleteProjectButton.addEventListener("click", function (event) {
           }
         }
         localStorage.setItem("wips", JSON.stringify(wips));
+
+        projectInput.value = "";
+        skillType.selectedIndex = 0;
+        skillLevel.selectedIndex = 0;
+        workUnits.selectedIndex = 0;
+        castOn.checked = false;
+        totalWorkUnitsInput.value = "";
+        currentWorkUnit.value = "";
+        notes.value = "";
+
+        projectToEdit = null;
         projectInformation.hidden = true;
+
         alert("Project Deleted!");
       }
       return;
     }
   }
   alert("Project not found");
+});
+
+clearFormButton.addEventListener("click", function () {
+  addForm.reset();
+  projectToEdit = null;
+  projectInformation.hidden = true;
 });
