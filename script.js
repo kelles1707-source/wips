@@ -1,11 +1,16 @@
 // WIPS stands for Work in Progress, One Stitch at a Time.
 // WIPS helps fiber artists track their crochet and knit projects.
 // Project information includes project name, skill type, and skill level.
-// Work Unit identifies whether the pattern uses rows or rounds.
-// The user enters Cast-On, total work units, and current work unit.
-// Notes allow the user to record reminders about the project.
+// Work Units identify whether the pattern uses rows or rounds.
+// Users enter Cast-On, total work units, and current work unit.
+// Notes allow users to record reminders about the project.
+// Users can add, find, edit, and delete saved projects.
+// Project information is saved in localStorage.
 // JavaScript calculates completed work units, remaining work units,
 // and percentage of progress.
+// Cast-On counts as one completed work unit when selected.
+// Input validation prevents invalid work unit amounts.
+// Blank Current Work Unit is treated as zero.
 // The results are displayed to the user.
 
 const projectInput = document.querySelector("#project");
@@ -24,6 +29,7 @@ const projectDetails = document.querySelector("#project-details");
 const editProjectButton = document.querySelector("#edit-project");
 const deleteProjectButton = document.querySelector("#delete-project");
 const clearFormButton = document.querySelector("#clear-form");
+const summary = document.querySelector("#summary");
 
 const wips = [];
 const savedWips = localStorage.getItem("wips");
@@ -45,7 +51,36 @@ addForm.addEventListener("submit", function (event) {
     const caston = castOn.checked;
     const totalWorkUnits = Number(totalWorkUnitsInput.value);
     const currentWork = Number(currentWorkUnit.value);
+
+    if (totalWorkUnits <= 0) {
+      alert("Complete Project Details");
+      return;
+    } else if (currentWork < 0) {
+      alert("Current Work Unit cannot be negative");
+      return;
+    } else if (currentWork + (caston ? 1 : 0) > totalWorkUnits) {
+      alert("Current Work Unit cannot exceed Total Work Units");
+      return;
+    } else {
+      console.log("Numbers are valid. Ready to calculate progress.");
+    }
+
+    const completedWorkUnits = currentWork + (caston ? 1 : 0);
+    const remainingWorkUnits = totalWorkUnits - completedWorkUnits;
+    const percentageComplete = (completedWorkUnits / totalWorkUnits) * 100;
+    reportList.innerHTML = `
+  <li>Completed: ${completedWorkUnits} ${workunits}</li>
+  <li>Remaining: ${remainingWorkUnits} ${workunits}</li>
+  <li>Progress: ${percentageComplete.toFixed(1)}%</li>
+`;
+    if (percentageComplete === 100) {
+      summary.textContent = "Congratulations! You completed your project!";
+    } else {
+      summary.textContent = "";
+    }
+
     const note = notes.value.trim();
+
     const projectData = {
       project,
       skill,
@@ -160,4 +195,7 @@ clearFormButton.addEventListener("click", function () {
   addForm.reset();
   projectToEdit = null;
   projectInformation.hidden = true;
+  reportList.innerHTML = "";
+  summary.textContent = "";
+  projectDetails.textContent = "";
 });
