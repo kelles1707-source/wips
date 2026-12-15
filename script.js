@@ -25,11 +25,14 @@ const notes = document.querySelector("#notes");
 const addForm = document.querySelector("#add-form");
 const findProjectButton = document.querySelector("#find-project");
 const projectInformation = document.querySelector("#project-information");
-const projectDetails = document.querySelector("#project-details");
 const editProjectButton = document.querySelector("#edit-project");
 const deleteProjectButton = document.querySelector("#delete-project");
 const clearFormButton = document.querySelector("#clear-form");
 const summary = document.querySelector("#summary");
+const progressStats = document.querySelector("#progress-stats");
+const yarnTrack = document.querySelector("#yarn-track");
+const yarnStrandFill = document.querySelector("#yarn-strand-fill");
+const yarnBallMarker = document.querySelector("#yarn-ball-marker");
 
 const wips = [];
 const savedWips = localStorage.getItem("wips");
@@ -37,6 +40,33 @@ if (savedWips) {
   wips.push(...JSON.parse(savedWips));
 }
 let projectToEdit = null;
+
+function updateYarnProgress() {
+  const total = Math.max(0, Number(totalWorkUnitsInput.value) || 0);
+  const current = Math.max(0, Number(currentWorkUnit.value) || 0);
+  const castOnUnit = castOn.checked ? 1 : 0;
+  const completed = total > 0 ? Math.min(current + castOnUnit, total) : 0;
+
+  const rawUnit = workUnits.value.trim();
+  const unitLabel = rawUnit
+    ? rawUnit.charAt(0).toUpperCase() + rawUnit.slice(1)
+    : "Units";
+
+  const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+  const ballScale = Math.max(0.55, 1 - (percent / 100) * 0.45);
+  const rotationDeg = percent * 5.4;
+
+  progressStats.textContent = `${completed} / ${total} ${unitLabel} (${percent}%)`;
+  yarnTrack.setAttribute("aria-valuenow", percent);
+  yarnStrandFill.style.width = `${percent}%`;
+  yarnBallMarker.style.left = `${percent}%`;
+  yarnBallMarker.style.transform = `translate(-50%, -50%) rotate(${rotationDeg}deg) scale(${ballScale})`;
+}
+
+totalWorkUnitsInput.addEventListener("input", updateYarnProgress);
+currentWorkUnit.addEventListener("input", updateYarnProgress);
+workUnits.addEventListener("change", updateYarnProgress);
+castOn.addEventListener("change", updateYarnProgress);
 
 addForm.addEventListener("submit", function (event) {
   event.preventDefault();
@@ -58,14 +88,14 @@ addForm.addEventListener("submit", function (event) {
     } else if (currentWork < 0) {
       alert("Current Work Unit cannot be negative");
       return;
-    } else if (currentWork + (caston ? 1 : 0) > totalWorkUnits) {
+    } else if (currentWork > totalWorkUnits) {
       alert("Current Work Unit cannot exceed Total Work Units");
       return;
     } else {
       console.log("Numbers are valid. Ready to calculate progress.");
     }
 
-    const completedWorkUnits = currentWork + (caston ? 1 : 0);
+    const completedWorkUnits = currentWork;
     const remainingWorkUnits = totalWorkUnits - completedWorkUnits;
     const percentageComplete = (completedWorkUnits / totalWorkUnits) * 100;
     reportList.innerHTML = `
@@ -78,6 +108,8 @@ addForm.addEventListener("submit", function (event) {
     } else {
       summary.textContent = "";
     }
+
+    updateYarnProgress();
 
     const note = notes.value.trim();
 
@@ -118,7 +150,6 @@ findProjectButton.addEventListener("click", function (event) {
   } else {
     for (const savedProject of wips) {
       if (savedProject.project === projectName) {
-        projectDetails.textContent = savedProject.project;
         projectInformation.hidden = false;
         alert("Project name exists");
         return;
@@ -146,6 +177,7 @@ editProjectButton.addEventListener("click", function (event) {
         totalWorkUnitsInput.value = savedProject.totalWorkUnits;
         currentWorkUnit.value = savedProject.currentWork;
         notes.value = savedProject.note;
+        updateYarnProgress();
 
         alert("Project loaded for editing");
         return;
@@ -182,6 +214,7 @@ deleteProjectButton.addEventListener("click", function (event) {
 
         projectToEdit = null;
         projectInformation.hidden = true;
+        updateYarnProgress();
 
         alert("Project Deleted!");
       }
@@ -197,5 +230,5 @@ clearFormButton.addEventListener("click", function () {
   projectInformation.hidden = true;
   reportList.innerHTML = "";
   summary.textContent = "";
-  projectDetails.textContent = "";
+  updateYarnProgress();
 });
