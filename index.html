@@ -9,125 +9,243 @@
   <body>
     <div class="canvas">
       <svg
-        viewBox="0 0 850 320"
+        viewBox="0 0 860 320"
         width="100%"
         height="100%"
+        role="img"
+        aria-labelledby="wips-logo-title"
         xmlns="http://www.w3.org/2000/svg"
       >
+        <title id="wips-logo-title">WIPS</title>
         <defs>
-          <filter id="yarn-shadow" x="-10%" y="-10%" width="130%" height="130%">
+          <filter id="yarn-shadow" x="-15%" y="-25%" width="135%" height="160%">
             <feDropShadow
-              dx="2"
+              dx="1"
               dy="5"
               stdDeviation="3.5"
-              flood-color="#2c332b"
-              flood-opacity="0.25"
+              flood-color="#17221d"
+              flood-opacity="0.4"
+            />
+            <feDropShadow
+              dx="0"
+              dy="1.5"
+              stdDeviation="1"
+              flood-color="#17221d"
+              flood-opacity="0.35"
             />
           </filter>
-          <pattern
-            id="yarn-ply"
-            width="14"
-            height="14"
-            patternUnits="userSpaceOnUse"
-            patternTransform="rotate(35)"
-          >
-            <rect width="14" height="14" fill="#6f8774" />
-            <line
-              x1="0"
-              y1="0"
-              x2="0"
-              y2="14"
-              stroke="#4d6151"
-              stroke-width="4"
+
+          <filter id="wool-fuzz" x="-10%" y="-20%" width="120%" height="140%">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.55"
+              numOctaves="2"
+              seed="8"
+              result="woolNoise"
             />
-            <line
-              x1="7"
-              y1="0"
-              x2="7"
-              y2="14"
-              stroke="#92ab97"
-              stroke-width="3"
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="woolNoise"
+              scale="1.6"
+              xChannelSelector="R"
+              yChannelSelector="G"
             />
-          </pattern>
+          </filter>
+
+          <radialGradient id="ball-shading" cx="35%" cy="28%" r="75%">
+            <stop offset="0%" stop-color="#829b88" />
+            <stop offset="38%" stop-color="#526e5e" />
+            <stop offset="75%" stop-color="#3d574b" />
+            <stop offset="100%" stop-color="#1e2b25" />
+          </radialGradient>
+
+          <path
+            id="wips-strand"
+            d="
+              M 10,165
+              C 60,165 80,190 120,175
+              C 160,160 165,85 205,85
+              C 245,85 200,220 235,220
+              C 265,220 275,140 285,140
+              C 295,140 295,220 330,220
+              C 375,220 410,85 385,85
+              C 360,85 380,165 415,165
+              C 435,165 445,135 445,135
+              C 445,135 430,215 460,215
+              C 485,215 505,145 505,145
+              C 505,145 480,285 465,285
+              C 450,285 485,140 530,140
+              C 570,140 570,200 535,200
+              C 510,200 520,185 555,185
+              C 590,185 615,125 615,125
+              C 615,125 635,175 635,195
+              C 635,215 605,215 605,195
+              C 605,180 650,185 685,195
+              C 715,205 745,185 755,155"
+          />
         </defs>
 
         <g filter="url(#yarn-shadow)">
-          <path
-            class="yarn-strand"
-            d="
-    M 10,165
-    C 60,165 80,190 120,175
-    C 160,160 165,85 205,85
-    C 245,85 200,220 235,220
-    C 265,220 275,140 285,140
-    C 295,140 295,220 330,220
-    C 375,220 410,85 385,85
-    C 360,85 380,165 415,165
-    C 435,165 445,135 445,135
-    C 445,135 430,215 460,215
-    C 485,215 505,145 505,145
-    C 505,145 480,285 465,285
-    C 450,285 485,140 530,140
-    C 570,140 570,200 535,200
-    C 510,200 520,185 555,185
-    C 590,185 615,125 615,125
-    C 615,125 635,175 635,195
-    C 635,215 605,215 605,195
-    C 605,180 650,185 685,195
-    C 715,205 745,185 755,155"
+          <use
+            href="#wips-strand"
             fill="none"
-            stroke="url(#yarn-ply)"
+            stroke="#24362e"
+            stroke-width="12.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            filter="url(#wool-fuzz)"
+          />
+
+          <use
+            href="#wips-strand"
+            fill="none"
+            stroke="#3d574b"
             stroke-width="11"
             stroke-linecap="round"
             stroke-linejoin="round"
           />
-          <circle cx="452" cy="105" r="7.5" fill="url(#yarn-ply)" />
-          <g transform="translate(765,125)">
-            <circle cx="0" cy="0" r="46" fill="url(#yarn-ply)" />
 
+          <use
+            href="#wips-strand"
+            fill="none"
+            stroke="#1c2923"
+            stroke-width="10.5"
+            stroke-dasharray="2 10"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            opacity="0.75"
+          />
+
+          <use
+            href="#wips-strand"
+            fill="none"
+            stroke="#6d8c7d"
+            stroke-width="8"
+            stroke-dasharray="5 7"
+            stroke-dashoffset="4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            opacity="0.85"
+          />
+
+          <use
+            href="#wips-strand"
+            fill="none"
+            stroke="#a8bfb3"
+            stroke-width="3"
+            stroke-dasharray="4 8"
+            stroke-dashoffset="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            opacity="0.65"
+          />
+        </g>
+
+        <g transform="translate(452, 105)" filter="url(#yarn-shadow)">
+          <circle r="8.5" fill="#24362e" filter="url(#wool-fuzz)" />
+          <circle r="7.5" fill="#3d574b" />
+          <path
+            d="M -4,-3 Q 1,-6 5,1"
+            fill="none"
+            stroke="#1c2923"
+            stroke-width="2.5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M -3,-2 Q 1,-4 4,0"
+            fill="none"
+            stroke="#8aa698"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+        </g>
+
+        <g transform="translate(775, 125)" filter="url(#yarn-shadow)">
+          <circle r="49" fill="url(#ball-shading)" filter="url(#wool-fuzz)" />
+
+          <g fill="none" stroke-linecap="round">
             <path
-              d="M -35,5 C -15,-10 15,35 35,5"
-              fill="none"
-              stroke="#92ab97"
-              stroke-width="5"
-              stroke-linecap="round"
+              d="M -38,-22 C -14,-50 24,-40 38,-14"
+              stroke="#1c2923"
+              stroke-width="9"
+            />
+            <path
+              d="M -38,-22 C -14,-50 24,-40 38,-14"
+              stroke="#537364"
+              stroke-width="7"
+              stroke-dasharray="5 7"
             />
 
             <path
-              d="M -25,30 C 0,10 15,-5 28,-30"
-              fill="none"
-              stroke="#4d6151"
-              stroke-width="5"
-              stroke-linecap="round"
+              d="M -45,-3 C -24,-30 22,-34 44,-6"
+              stroke="#1c2923"
+              stroke-width="9.5"
+            />
+            <path
+              d="M -45,-3 C -24,-30 22,-34 44,-6"
+              stroke="#6d8c7d"
+              stroke-width="7.5"
+              stroke-dasharray="5 7"
             />
 
             <path
-              d="M -10,-42 C 15,-25 -15,20 10,42"
-              fill="none"
-              stroke="#92ab97"
-              stroke-width="4"
-              stroke-linecap="round"
+              d="M -44,15 C -20,-15 24,-24 45,8"
+              stroke="#1c2923"
+              stroke-width="9"
+            />
+            <path
+              d="M -44,15 C -20,-15 24,-24 45,8"
+              stroke="#537364"
+              stroke-width="7"
+              stroke-dasharray="5 7"
             />
 
             <path
-              d="M -40,-5 C -15,15 15,-15 40,5"
-              fill="none"
-              stroke="#4d6151"
-              stroke-width="3"
-              stroke-linecap="round"
+              d="M -34,32 C -8,3 24,1 38,26"
+              stroke="#1c2923"
+              stroke-width="9"
+            />
+            <path
+              d="M -34,32 C -8,3 24,1 38,26"
+              stroke="#6d8c7d"
+              stroke-width="7"
+              stroke-dasharray="5 7"
+            />
+
+            <path
+              d="M -28,-40 C -3,-18 5,18 26,40"
+              stroke="#1c2923"
+              stroke-width="8.5"
+            />
+            <path
+              d="M -28,-40 C -3,-18 5,18 26,40"
+              stroke="#789989"
+              stroke-width="6.5"
+              stroke-dasharray="5 7"
             />
           </g>
+
+          <ellipse cx="2" cy="-2" rx="8" ry="12" fill="#131a16" />
+          <ellipse cx="0" cy="-4" rx="4.5" ry="7.5" fill="#080e0b" />
         </g>
       </svg>
     </div>
 
     <h1>A Crochet and Knit Project Tracker</h1>
+
     <form id="add-form">
       <p>
         <label for="project">Project Name</label>
         <input type="text" id="project" required />
         <button type="button" id="find-project">FIND</button>
+        <button type="button" id="clear-form">CLEAR</button>
       </p>
+
+      <div id="project-information" hidden>
+        <button type="button" id="edit-project">EDIT</button>
+        <button type="button" id="delete-project">DELETE</button>
+      </div>
+
       <p>
         <label for="skill-type">Skill Type</label>
         <select id="skill-type">
@@ -136,6 +254,7 @@
           <option value="knitted">Knit</option>
         </select>
       </p>
+
       <p>
         <label for="skill-level">Skill Level</label>
         <select id="skill-level">
@@ -146,6 +265,7 @@
           <option value="experienced">Experienced</option>
         </select>
       </p>
+
       <p>
         <label for="work-units">Work Units</label>
         <select id="work-units">
@@ -165,28 +285,42 @@
         <button type="button">?</button>
         <input type="number" id="total-work-units" />
       </p>
+
       <p>
         <label for="current-work-unit">Current Work Unit</label>
         <input type="number" id="current-work-unit" />
       </p>
 
+      <div class="yarn-progress-wrapper" id="yarn-progress-wrapper">
+        <div class="yarn-progress-header">
+          <span id="progress-label">Project Progress</span>
+          <span id="progress-stats">0 / 0 Units (0%)</span>
+        </div>
+        <div
+          class="yarn-track"
+          id="yarn-track"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          aria-labelledby="progress-label"
+        >
+          <div class="yarn-strand-fill" id="yarn-strand-fill"></div>
+          <div class="yarn-ball-marker" id="yarn-ball-marker"></div>
+        </div>
+      </div>
+
+      <ul id="report"></ul>
+
       <p>
         <label for="notes">NOTES:</label>
         <textarea id="notes"></textarea>
       </p>
-      <ul id="report"></ul>
+
       <p id="summary"></p>
 
       <button type="submit">Submit</button>
-      <button type="button" id="clear-form">CLEAR</button>
     </form>
-
-    <section id="project-information" hidden>
-      <h2>Project Information</h2>
-      <div id="project-details"></div>
-      <button type="button" id="edit-project">EDIT</button>
-      <button type="button" id="delete-project">DELETE</button>
-    </section>
 
     <script src="./script.js"></script>
   </body>
