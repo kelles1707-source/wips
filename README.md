@@ -20,7 +20,10 @@ Or click "Code", then "Download ZIP", unzip the folder, and open `index.html` in
 ## What it looks like when it works
 
 ```
-[Copy the first few lines of what your page shows, from a run that followed the steps above.]
+Completed: 51 rounds
+Remaining: 49 rounds
+Progress: 51.0%
+NOTES:
 ```
 
 ## How I built it
