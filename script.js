@@ -1,16 +1,14 @@
 // WIPS stands for Work in Progress, One Stitch at a Time.
 // WIPS helps fiber artists track their crochet and knit projects.
-// Project information includes project name, skill type, and skill level.
+// Project information includes the project name, skill type, and skill level.
 // Work Units identify whether the pattern uses rows or rounds.
-// Users enter Cast-On, total work units, and current work unit.
-// Notes allow users to record reminders about the project.
+// Users enter Cast-On status, total work units, and current work unit.
+// Notes allow users to save additional information about each project.
 // Users can add, find, edit, and delete saved projects.
 // Project information is saved in localStorage.
-// JavaScript calculates completed work units, remaining work units,
-// and percentage of progress.
-// Cast-On counts as one completed work unit when selected.
-// Input validation prevents invalid work unit amounts.
-// Blank Current Work Unit is treated as zero.
+// JavaScript calculates completed work units, remaining work units, and percentage of progress.
+// Input validation prevents invalid work unit entries.
+// A blank Current Work Unit is treated as zero.
 // The results are displayed to the user.
 
 const projectInput = document.querySelector("#project");
@@ -44,8 +42,13 @@ let projectToEdit = null;
 function updateYarnProgress() {
   const total = Math.max(0, Number(totalWorkUnitsInput.value) || 0);
   const current = Math.max(0, Number(currentWorkUnit.value) || 0);
-  const castOnUnit = castOn.checked ? 1 : 0;
-  const completed = total > 0 ? Math.min(current + castOnUnit, total) : 0;
+
+  let completed = 0;
+  if (total > 0) {
+    completed = castOn.checked
+      ? Math.min(current + 1, total)
+      : Math.min(current, total - 1);
+  }
 
   const rawUnit = workUnits.value.trim();
   const unitLabel = rawUnit
@@ -66,7 +69,9 @@ function updateYarnProgress() {
 totalWorkUnitsInput.addEventListener("input", updateYarnProgress);
 currentWorkUnit.addEventListener("input", updateYarnProgress);
 workUnits.addEventListener("change", updateYarnProgress);
-castOn.addEventListener("change", updateYarnProgress);
+castOn.addEventListener("change", function () {
+  updateYarnProgress();
+});
 
 addForm.addEventListener("submit", function (event) {
   event.preventDefault();
@@ -95,9 +100,12 @@ addForm.addEventListener("submit", function (event) {
       console.log("Numbers are valid. Ready to calculate progress.");
     }
 
-    const completedWorkUnits = currentWork;
+    const completedWorkUnits = caston
+      ? Math.min(currentWork + 1, totalWorkUnits)
+      : Math.min(currentWork, totalWorkUnits - 1);
     const remainingWorkUnits = totalWorkUnits - completedWorkUnits;
     const percentageComplete = (completedWorkUnits / totalWorkUnits) * 100;
+
     reportList.innerHTML = `
   <li>Completed: ${completedWorkUnits} ${workunits}</li>
   <li>Remaining: ${remainingWorkUnits} ${workunits}</li>
@@ -105,6 +113,7 @@ addForm.addEventListener("submit", function (event) {
 `;
     if (percentageComplete === 100) {
       summary.textContent = "Congratulations! You completed your project!";
+      launchConfetti();
     } else {
       summary.textContent = "";
     }
@@ -232,3 +241,27 @@ clearFormButton.addEventListener("click", function () {
   summary.textContent = "";
   updateYarnProgress();
 });
+
+function launchConfetti() {
+  const confettiContainer = document.querySelector("#confetti-container");
+  confettiContainer.innerHTML = "";
+
+  const colors = ["#6e847b", "#3d574b", "#e5b96f", "#d98c75", "#fbfaf6"];
+
+  for (let i = 0; i < 300; i++) {
+    const piece = document.createElement("div");
+    piece.style.position = "absolute";
+    piece.style.left = Math.random() * 100 + "%";
+    piece.style.top = "-10px";
+    piece.style.width = "8px";
+    piece.style.height = "12px";
+    piece.style.backgroundColor =
+      colors[Math.floor(Math.random() * colors.length)];
+
+    const duration = Math.random() * 2 + 2.5;
+    const delay = Math.random() * 3.5;
+    piece.style.animation = `confetti-fall ${duration}s linear ${delay}s forwards`;
+
+    confettiContainer.appendChild(piece);
+  }
+}
