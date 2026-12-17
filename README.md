@@ -12,8 +12,8 @@ keep track of our progress, and stay on track to finish our projects.
 
 You need nothing installed.
 
-1. Open the [live page]([ https://kelles1707-source.github.io/wips/]).
-2. [What the visitor sees, or what to type or click, and what happens.]
+1. Open the [live page](https://kelles1707-source.github.io/wips/).
+2. Enter your project details: Project name, skill type, skill level, work units, and progress will be calculated. 
 
 Or click "Code", then "Download ZIP", unzip the folder, and open `index.html` in your browser.
 
@@ -30,7 +30,7 @@ NOTES:
 
 - Written in JavaScript, HTML and CSS, first as a pen on CodePen, then kept here and published with GitHub Pages.
 - The data is invented. WIPS sample data is made-up of test data and not real patterns. 
--I chose a knitting and crochet project tracker because building something I already know about
+- I chose a knitting and crochet project tracker because building something I already know about
 would help me relate to the project and better understand how coding works.
 - AI use: My Code Coach helped me understand coding concepts, build my capstone, and test and debug my code. I reviewed, changed, or rejected suggestions when needed and made my own project decisions.
 
