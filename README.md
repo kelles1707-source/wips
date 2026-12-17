@@ -1,6 +1,6 @@
 # WIPS- Work In Progress, One Stitch at a Time. 
 
-Helps fiber artist (Crocheters and knitters) keep track of their projects and progress. 
+Helps crocheters and knitters organize their projects and track their progress. 
 
 ## Fiber artists often have several projects going at once and need the ability to digitally track all those projects and their progress.
 
