@@ -36,13 +36,16 @@
     <p id="status-message" role="status" aria-live="polite"></p>
 
     <form id="add-form">
-      <button type="button" id="view-projects-btn">MY PROJECTS</button>
       <p>
         <label for="project">Project Name</label>
         <input type="text" id="project" required />
         <button type="button" id="find-project">FIND</button>
         <button type="button" id="clear-form">CLEAR</button>
       </p>
+      <div class="my-projects-row">
+        <button type="button" id="view-projects-btn">MY PROJECTS</button>
+        <span class="my-projects-hint">View all saved projects</span>
+      </div>
 
       <div id="project-information" hidden>
         <button type="button" id="edit-project">EDIT</button>
@@ -235,3 +238,4 @@
     <script src="./script.js"></script>
   </body>
 </html>
+
