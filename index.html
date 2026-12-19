@@ -36,6 +36,7 @@
     <p id="status-message" role="status" aria-live="polite"></p>
 
     <form id="add-form">
+      <button type="button" id="view-projects-btn">MY PROJECTS</button>
       <p>
         <label for="project">Project Name</label>
         <input type="text" id="project" required />
@@ -126,6 +127,14 @@
 
       <button type="submit">SAVE</button>
     </form>
+
+    <section id="projects-list-section" hidden>
+      <h2>My Projects</h2>
+      <p id="no-projects-msg">No projects saved yet.</p>
+      <ul id="projects-list"></ul>
+      <button type="button" id="close-projects-btn">CLOSE</button>
+    </section>
+
     <form id="edit-view" hidden>
       <div class="edit-header">
         <button type="button" id="back-btn">← Back to New Project</button>
@@ -226,4 +235,3 @@
     <script src="./script.js"></script>
   </body>
 </html>
-
