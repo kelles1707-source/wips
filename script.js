@@ -183,7 +183,7 @@ addForm.addEventListener("submit", function (event) {
     } else {
       statusMessage.textContent = "Project saved!";
     }
-    
+
     summary.textContent = "";
     window.scrollTo({ top: 0, behavior: "smooth" });
 
@@ -215,7 +215,7 @@ addForm.addEventListener("submit", function (event) {
     } else {
       wips.push(projectData);
     }
-      
+
     localStorage.setItem("wips", JSON.stringify(wips));
   }
 });
@@ -234,7 +234,7 @@ findProjectButton.addEventListener("click", function (event) {
         return;
       }
     }
-      
+
     alert("Project not found");
   }
 });
@@ -288,7 +288,7 @@ editProjectButton.addEventListener("click", function (event) {
         return;
       }
     }
-                         
+
     alert("Project not found");
   }
 });
@@ -299,7 +299,7 @@ deleteProjectButton.addEventListener("click", function (event) {
     alert("Enter Project Name");
     return;
   }
-  
+
   for (const savedProject of wips) {
     if (savedProject.project === projectName) {
       if (confirm("Are you sure you want to delete this project?")) {
@@ -308,7 +308,7 @@ deleteProjectButton.addEventListener("click", function (event) {
             wips.splice(wips.indexOf(projectToDelete), 1);
           }
         }
-        
+
         localStorage.setItem("wips", JSON.stringify(wips));
         projectInput.value = "";
         skillType.selectedIndex = 0;
@@ -379,7 +379,7 @@ editView.addEventListener("submit", function (event) {
     alert("Current Work Unit cannot exceed Total Work Units");
     return;
   }
-  
+
   const completedWorkUnits = caston
     ? currentWork === totalWorkUnits
       ? totalWorkUnits
@@ -446,3 +446,4 @@ function launchConfetti() {
     confettiContainer.appendChild(piece);
   }
 }
+
