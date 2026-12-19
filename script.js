@@ -16,6 +16,7 @@
 // Status messages confirm when a project is saved, updated, or deleted.
 // Preserved FIND, DELETE, CLEAR, localStorage, progress tracking,
 // validation, and confetti.
+// Added button to view saved projects
 
 const projectInput = document.querySelector("#project");
 const reportList = document.querySelector("#report");
@@ -58,6 +59,11 @@ const editProgressStats = document.querySelector("#edit-progress-stats");
 const editYarnTrack = document.querySelector("#edit-yarn-track");
 const editYarnStrandFill = document.querySelector("#edit-yarn-strand-fill");
 const editYarnBallMarker = document.querySelector("#edit-yarn-ball-marker");
+const viewProjectsBtn = document.querySelector("#view-projects-btn");
+const closeProjectsBtn = document.querySelector("#close-projects-btn");
+const projectsListSection = document.querySelector("#projects-list-section");
+const projectsList = document.querySelector("#projects-list");
+const noProjectsMsg = document.querySelector("#no-projects-msg");
 
 const wips = [];
 const savedWips = localStorage.getItem("wips");
@@ -446,4 +452,34 @@ function launchConfetti() {
     confettiContainer.appendChild(piece);
   }
 }
+
+function addProjectItem(savedProject) {
+  const item = document.createElement("li");
+  item.textContent = `${savedProject.project} (${savedProject.currentWork} / ${savedProject.totalWorkUnits} ${savedProject.workunits})`;
+
+  item.addEventListener("click", function () {
+    projectInput.value = savedProject.project;
+    projectInformation.hidden = true;
+    projectsListSection.hidden = true;
+  });
+
+  projectsList.append(item);
+}
+
+function showProjects() {
+  projectsList.innerHTML = "";
+  noProjectsMsg.hidden = wips.length > 0;
+
+  for (const savedProject of wips) {
+    addProjectItem(savedProject);
+  }
+
+  projectsListSection.hidden = false;
+}
+
+viewProjectsBtn.addEventListener("click", showProjects);
+closeProjectsBtn.addEventListener("click", function () {
+  projectsListSection.hidden = true;
+});
+
 
