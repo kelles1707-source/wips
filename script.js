@@ -105,11 +105,9 @@ function updateEditYarnProgress() {
 
   let completed = 0;
   if (total > 0) {
-    if (editCastOn.checked) {
-      completed = current === total ? total : Math.min(current + 1, total - 1);
-    } else {
-      completed = Math.min(current, total - 1);
-    }
+    completed = editCastOn.checked
+      ? Math.min(current + 1, total)
+      : Math.min(current, total);
   }
 
   const rawUnit = editWorkUnits.value.trim();
@@ -168,10 +166,9 @@ addForm.addEventListener("submit", function (event) {
     }
 
     const completedWorkUnits = caston
-      ? currentWork === totalWorkUnits
-        ? totalWorkUnits
-        : Math.min(currentWork + 1, totalWorkUnits - 1)
-      : Math.min(currentWork, totalWorkUnits - 1);
+      ? Math.min(currentWork + 1, totalWorkUnits)
+      : Math.min(currentWork, totalWorkUnits);
+
     const remainingWorkUnits = totalWorkUnits - completedWorkUnits;
     const percentageComplete = (completedWorkUnits / totalWorkUnits) * 100;
 
@@ -264,13 +261,9 @@ editProjectButton.addEventListener("click", function (event) {
         editCurrentWorkUnit.value = savedProject.currentWork;
         editNotes.value = savedProject.note;
         const completedWorkUnits = savedProject.caston
-          ? savedProject.currentWork === savedProject.totalWorkUnits
-            ? savedProject.totalWorkUnits
-            : Math.min(
-                savedProject.currentWork + 1,
-                savedProject.totalWorkUnits - 1
-              )
-          : Math.min(savedProject.currentWork, savedProject.totalWorkUnits - 1);
+          ? Math.min(savedProject.currentWork + 1, savedProject.totalWorkUnits)
+          : Math.min(savedProject.currentWork, savedProject.totalWorkUnits);
+
         const remainingWorkUnits =
           savedProject.totalWorkUnits - completedWorkUnits;
         const percentageComplete =
@@ -385,10 +378,9 @@ editView.addEventListener("submit", function (event) {
   }
 
   const completedWorkUnits = caston
-    ? currentWork === totalWorkUnits
-      ? totalWorkUnits
-      : Math.min(currentWork + 1, totalWorkUnits - 1)
-    : Math.min(currentWork, totalWorkUnits - 1);
+    ? Math.min(currentWork + 1, totalWorkUnits)
+    : Math.min(currentWork, totalWorkUnits);
+
   const remainingWorkUnits = totalWorkUnits - completedWorkUnits;
   const percentageComplete = (completedWorkUnits / totalWorkUnits) * 100;
   editReport.innerHTML = `
@@ -479,5 +471,4 @@ viewProjectsBtn.addEventListener("click", showProjects);
 closeProjectsBtn.addEventListener("click", function () {
   projectsListSection.hidden = true;
 });
-
 
