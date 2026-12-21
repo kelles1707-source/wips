@@ -14,7 +14,7 @@ You need nothing installed.
 
 1. Open the [live page](https://kelles1707-source.github.io/wips/).
 2. Enter your project details: Project name, skill type, skill level, work units, and progress will be calculated. 
-
+When Cast-On is checked, it counts as one completed work unit toward the total number of rows or rounds.
 Or click "Code", then "Download ZIP", unzip the folder, and open `index.html` in your browser.
 
 ## What it looks like when it works
