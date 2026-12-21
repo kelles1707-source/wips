@@ -9,21 +9,32 @@ Keeping track of them can mean dealing with lots of paper notes and digital down
 keep track of our progress, and stay on track to finish our projects.
 
 ## Open WIPS whenever a fiber artist is working on a crochet and/or knitting project and wants to record or check progress. 
+## How to run it
 
 You need nothing installed.
 
 1. Open the [live page](https://kelles1707-source.github.io/wips/).
-2. Enter your project details: Project name, skill type, skill level, work units, and progress will be calculated. 
-When Cast-On is checked, it counts as one completed work unit toward the total number of rows or rounds.
+2. Enter your project's total pattern rows or rounds to track a project, or follow this example walkthrough:
+   - Enter a **Project Name** (for example, `Cowboy Blanket`).
+   - Select a **Skill Type** (for example, `Crochet`).
+   - Select a **Skill Level** (for example, `Intermediate`).
+   - Select **Rounds or Rows** for **Work Units** (for example, `Rows`).
+   - Enter a number for **Total Work Units** (for example, `150`).
+   - Enter a number for **Current Work Unit** (for example, `50`).
+   - Tick the **Cast-On** checkbox. (When Cast-On is checked, it counts as one completed work unit toward the total number of rows or rounds.)
+   - Click **SAVE**.
+   - **Progress tracker: ** Shows your completed work units and percentage live as you enter your numbers and tick Cast-On.
+
 Or click "Code", then "Download ZIP", unzip the folder, and open `index.html` in your browser.
 
 ## What it looks like when it works
 
 ```
-Completed: 51 rounds
-Remaining: 49 rounds
-Progress: 51.0%
-NOTES:
+Logic: 
+Completed: 50 current work units + 1 for Cast-on Clicked= 51 rows
+Remaining: 150 total units – 51 completed = 99 Rows 
+Progress: (51/150) x 100 = 34.0%
+
 ```
 
 ## How I built it
