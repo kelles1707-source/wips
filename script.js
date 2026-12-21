@@ -145,6 +145,15 @@ addForm.addEventListener("submit", function (event) {
     alert("Enter Project Name");
     return;
   } else {
+    for (const savedProject of wips) {
+      if (savedProject.project.toLowerCase() === project.toLowerCase()) {
+        statusMessage.textContent =
+          "Project already exists. Click EDIT to update it.";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+    }
+
     const skill = skillType.value.trim();
     const level = skillLevel.value.trim();
     const workunits = workUnits.value.trim();
@@ -471,4 +480,3 @@ viewProjectsBtn.addEventListener("click", showProjects);
 closeProjectsBtn.addEventListener("click", function () {
   projectsListSection.hidden = true;
 });
-
