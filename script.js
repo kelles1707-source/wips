@@ -78,11 +78,9 @@ function updateYarnProgress() {
   const current = Math.max(0, Number(currentWorkUnit.value) || 0);
   let completed = 0;
   if (total > 0) {
-    if (castOn.checked) {
-      completed = current === total ? total : Math.min(current + 1, total - 1);
-    } else {
-      completed = Math.min(current, total - 1);
-    }
+    completed = castOn.checked
+      ? Math.min(current + 1, total)
+      : Math.min(current, total);
   }
 
   const rawUnit = workUnits.value.trim();
